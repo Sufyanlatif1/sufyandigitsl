@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Sufyan Latif • Digital Marketing Expert</title>
+  <!-- Google Fonts - Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0d0d0d;
+      color: #e5e7eb;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Gradient accent */
+    :root {
+      --purple: #7c3aed;
+      --cyan: #06b6d4;
+      --bg-dark: #0d0d0d;
+    }
+
+    /* Scroll animations */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      will-change: opacity, transform;
+    }
+    .fade-in-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s;
+    }
+    .navbar.sticky {
+      background: rgba(13, 13, 13, 0.8);
+      backdrop-filter: blur(14px);
+      padding: 12px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #06b6d4;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(20px);
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      padding: 24px 32px;
+      gap: 20px;
+      border-bottom: 1px solid #1f2937;
+    }
+    .mobile-menu a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding-top: 90px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .hero-left {
+      flex: 1 1 500px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: #1f2937;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      color: #d1d5db;
+    }
+    .green-dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .hero h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 12px 0 20px;
+      color: #06b6d4;
+      min-height: 60px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #9ca3af;
+      max-width: 550px;
+      margin-bottom: 32px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: white;
+      box-shadow: 0 8px 20px rgba(124,58,237,0.4);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 24px rgba(6,182,212,0.5);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 2px solid #7c3aed;
+      color: #e5e7eb;
+      background: transparent;
+    }
+    .hero-right {
+      flex: 1 1 400px;
+      display: flex;
+      justify-content: center;
+    }
+    .profile-placeholder {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 50px rgba(124,58,237,0.6);
+      border: 4px solid #1f2937;
+    }
+    .profile-inner {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: #0d0d0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #7c3aed;
+      font-weight: 700;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+      background: linear-gradient(135deg, #c084fc, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* About stats */
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Services cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .service-card {
+      background: #1a1a1a;
+      border-radius: 24px;
+      padding: 32px 24px;
+      transition: 0.3s;
+      border: 1px solid #2d2d2d;
+    }
+    .service-card:hover {
+      border-color: #7c3aed;
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -15px rgba(124,58,237,0.3);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    .skill-item {
+      background: #1f2937;
+      padding: 16px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 2px solid #374151;
+      color: #9ca3af;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border-color: transparent;
+      color: white;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid #2d2d2d;
+    }
+    .tags {
+      color: #06b6d4;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    input, select, textarea {
+      background: #1f2937;
+      border: 1px solid #374151;
+      padding: 16px;
+      border-radius: 14px;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid #1f2937;
+      margin-top: 60px;
+    }
+    .social-icons a {
+      margin: 0 12px;
+      color: #9ca3af;
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">Sufyan Latif</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero fade-in-section">
+      <div class="hero-left">
+        <div class="badge"><span class="green-dot"></span> Available For Projects</div>
+        <h1>Sufyan Latif</h1>
+        <h2><span id="typed-text"></span></h2>
+        <p>I help businesses grow online through data-driven digital marketing strategies.</p>
+        <div class="btn-group">
+          <a href="#portfolio" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Hire Me</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="profile-placeholder">
+          <div class="profile-inner">SL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="fade-in-section" style="margin-top: 80px;">
+      <h2 class="section-title">About Me</h2>
+      <p style="max-width: 800px; margin: 0 auto; text-align: center; color: #d1d5db; font-size: 1.1rem;">
+        I'm a passionate digital marketing expert with hands-on experience in SEO, Meta & Google Ads, AdSense monetization, and Shopify development. I turn data into growth strategies that deliver real results for businesses of all sizes.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-item"><span class="stat-number" data-target="50">0</span>+ <br>Projects</div>
+        <div class="stat-item"><span class="stat-number" data-target="2">0</span>+ <br>Years Exp</div>
+        <div class="stat-item"><span class="stat-number" data-target="30">0</span>+ <br>Clients</div>
+        <div class="stat-item"><span class="stat-number" data-target="5">0</span> <br>Services</div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="fade-in-section" style="margin-top: 100px;">
+      <h2 class="section-title">Services</h2>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon">🔍</div><h3>SEO Services</h3><p>On-page, Off-page, Technical SEO & Keyword Research.</p></div>
+        <div class="service-card"><div class="service-icon">📱</div><h3>Facebook & Meta Ads</h3><p>Campaigns, targeting, A/B testing, retargeting.</p></div>
+        <div class="service-card"><div class="service-icon">📈</div><h3>Google Ads</h3><p>Search, display, shopping & PPC management.</p></div>
+        <div class="service-card"><div class="service-icon">💰</div><h3>AdSense Approval</h3><p>Blog setup, content optimization, monetization.</p></div>
+        <div class="service-card"><div class="service-icon">🛒</div><h3>Shopify Development</h3><p>Store creation, themes, product pages, apps.</p></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="fade-in-section" style="margin-top: 100px;">
+      <h2 class="section-title">Tools & Platforms</h2>
+      <div class="skills-grid">
+        <span class="skill-item">Google Ads</span> <span class="skill-item">Meta Ads</span>
+        <span class="skill-item">SEMrush</span> <span class="skill-item">Ahrefs</span>
+        <span class="skill-item">Google Analytics</span> <span class="skill-item">Shopify</span>
+        <span class="skill-item">WordPress</span> <span class="skill-item">Canva</span>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="fade-in-section" style="margin-top: 100px;">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabMarketing">Marketing Campaigns</button>
+        <button class="tab-btn" id="tabShopify">Shopify Stores</button>
+      </div>
+      <div id="portfolioContent" class="project-grid"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-in-section" style="margin-top: 100px;">
+      <h2 class="section-title">Let's Grow Your Business Together</h2>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <select id="serviceSelect" required>
+          <option value="">Select Service</option>
+          <option>SEO</option>
+          <option>Facebook & Meta Ads</option>
+          <option>Google Ads</option>
+          <option>AdSense Approval</option>
+          <option>Shopify Development</option>
+        </select>
+        <select id="budget" required>
+          <option value="">Budget Range</option>
+          <option>Under $100</option>
+          <option>$100–$300</option>
+          <option>$300–$500</option>
+          <option>Custom</option>
+        </select>
+        <textarea id="message" rows="5" placeholder="Your Message..."></textarea>
+        <button type="submit" class="btn submit-btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sufyan Latif | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="#">🔗</a> <a href="#">📷</a> <a href="#">📘</a> <a href="#">💬</a>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Mobile menu
+      const hamburger = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      hamburger.addEventListener('click', () => {
+        mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+      });
+      document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.style.display = 'none');
+      });
+
+      // Sticky navbar
+      window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        navbar.classList.toggle('sticky', window.scrollY > 30);
+      });
+
+      // Typing animation
+      const roles = ["SEO Expert", "Meta Ads Specialist", "Google Ads Expert", "AdSense Specialist", "Shopify Developer"];
+      let roleIndex = 0, charIndex = 0, isDeleting = false;
+      const typedEl = document.getElementById('typed-text');
+      function typeEffect() {
+        const current = roles[roleIndex];
+        typedEl.textContent = isDeleting ? current.substring(0, charIndex-1) : current.substring(0, charIndex+1);
+        charIndex = isDeleting ? charIndex-1 : charIndex+1;
+        if (!isDeleting && charIndex === current.length) setTimeout(() => isDeleting = true, 1500);
+        else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+        setTimeout(typeEffect, isDeleting ? 50 : 100);
+      }
+      typeEffect();
+
+      // Scroll fade-in
+      const fadeSections = document.querySelectorAll('.fade-in-section');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.15 });
+      fadeSections.forEach(sec => observer.observe(sec));
+
+      // Counter animation
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const animateCounter = (el) => {
+        const target = +el.getAttribute('data-target');
+        let count = 0, speed = 70;
+        const update = () => {
+          const increment = Math.ceil(target / 25);
+          if(count < target) { count += increment; if(count > target) count = target; el.textContent = count; setTimeout(update, speed); }
+          else el.textContent = target;
+        };
+        update();
+      };
+      const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if(entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); } });
+      }, { threshold: 0.8 });
+      statNumbers.forEach(num => counterObserver.observe(num));
+
+      // Portfolio tabs
+      const marketingProjects = [
+        { title: "SEO Boost Campaign", tags: "SEO | E-commerce", desc: "Increased organic traffic by 140% in 6 months." },
+        { title: "Meta Retargeting Ads", tags: "Facebook Ads | Retargeting", desc: "Improved ROAS by 3.2x with dynamic creatives." },
+        { title: "Google Shopping Ads", tags: "Google Ads | PPC", desc: "Scaled shopping revenue with smart bidding." }
+      ];
+      const shopifyProjects = [
+        { title: "Fashion Store", tags: "Shopify | Theme", desc: "Custom Shopify store with conversion-focused design." },
+        { title: "Electronics Drop", tags: "Shopify | Apps", desc: "Integrated dropshipping & payment gateways." },
+        { title: "Wellness Brand", tags: "Shopify | SEO", desc: "Optimized product pages & blog for organic reach." }
+      ];
+      const portfolioContainer = document.getElementById('portfolioContent');
+      function renderProjects(projects) {
+        portfolioContainer.innerHTML = projects.map(p => 
+          `<div class="project-card"><h3>${p.title}</h3><div class="tags">${p.tags}</div><p>${p.desc}</p><button class="btn-outline" style="margin-top:12px; padding:8px 20px;">View Project</button></div>`
+        ).join('');
+      }
+      renderProjects(marketingProjects);
+      document.getElementById('tabMarketing').addEventListener('click', function(){
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderProjects(marketingProjects);
+      });
+      document.getElementById('tabShopify').addEventListener('click', function(){
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderProjects(shopifyProjects);
+      });
+
+      // Form mailto
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const service = document.getElementById('serviceSelect').value;
+        const budget = document.getElementById('budget').value;
+        const message = document.getElementById('message').value.trim();
+        const subject = `Project inquiry from ${name}`;
+        const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0AService: ${service}%0D%0ABudget: ${budget}%0D%0AMessage: ${message}`;
+        window.location.href = `mailto:sufyanyt2812@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      });
+    })();
+  </script>
+</body>
+</html>
